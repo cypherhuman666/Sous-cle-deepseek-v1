@@ -1,0 +1,57 @@
+SOUS CLÉ — V1 (Socle) — Installation sur smartphone
+====================================================
+
+PRÉREQUIS SUR TON PC
+- Python 3
+- adb (Android Platform Tools)
+  https://developer.android.com/tools/releases/platform-tools
+
+PRÉREQUIS SUR TON PIXEL
+1. Paramètres → À propos → Numéro de build → taper 7 fois
+2. Paramètres → Système → Options développeur → Débogage USB → Activer
+3. Brancher le câble USB au PC
+4. Sur le téléphone : accepter « Autoriser le débogage USB »
+
+INSTALLATION (première fois)
+1. PC : bash dev-android.sh
+2. Chrome s'ouvre sur le Pixel à http://localhost:8765
+3. Menu Chrome (⋮) → « Ajouter à l'écran d'accueil »
+4. Nommer « Sous Clé » → Installer
+5. Fermer Chrome, ouvrir Sous Clé depuis l'écran d'accueil
+
+→ L'app fonctionne EN LOCAL sur le téléphone, même PC éteint.
+→ Débrancher le câble USB.
+
+UTILISATION QUOTIDIENNE
+- Ouvrir Sous Clé depuis l'écran d'accueil
+- Aucun PC, aucune connexion internet nécessaire
+- 100 % local
+
+CE QUE TU PEUX TESTER EN V1
+1. Créer un mot de passe maître (12 caractères min.)
+2. Ajouter un document texte
+3. Ajouter un document fichier
+4. Exporter une sauvegarde (Réglages → Exporter)
+5. Réimporter la sauvegarde (Réglages → Importer)
+6. Changer de mot de passe (Réglages → Changer)
+7. Vérifier l'intégrité (Réglages → Vérifier)
+
+TESTS DE CORRUPTION (à faire toi-même)
+A. Exporter, ouvrir le JSON, tronquer à 50%, réimporter
+   → refus, données intactes
+B. Couper pendant un export → l'app reste utilisable
+C. Couper pendant un changement de mot de passe
+   → au redémarrage, app s'ouvre sur l'ancien mot de passe
+
+MISE À JOUR (nouvelles versions)
+- Rebrancher le câble, relancer dev-android.sh
+- Chrome détecte la nouvelle version du SW
+- Rafraîchir une fois
+
+DÉBOGAGE
+- PC : chrome://inspect → sélectionner Pixel → inspecter
+- Téléphone : Réglages → Diagnostic → Voir le journal
+
+CONFIDENTIALITÉ
+Aucune donnée ne quitte l'ordinateur ni le téléphone.
+Le serveur de dev écoute uniquement sur 127.0.0.1.
